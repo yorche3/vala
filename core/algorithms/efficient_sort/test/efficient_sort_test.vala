@@ -10,6 +10,15 @@ private GLib.Array<int> make_array(int[] values) {
     return arr;
 }
 
+// En Vala 0.56.16 el campo `data` de GLib.Array<G> se traduce a `gpointer*`
+// cuando G es un tipo por valor, así que `arr.data[i] = v` escribe en el
+// desplazamiento de un puntero y no en el del int. El puntero tipado escribe en
+// el elemento correcto.
+private void put(GLib.Array<int> arr, uint index, int value) {
+    int* raw = (int*) arr.data;
+    raw[index] = value;
+}
+
 private string describe(GLib.Array<int>? arr) {
     if (arr == null) {
         return "absent";
@@ -202,8 +211,8 @@ private void check_heap_steps(string case_name, int[] standard_input, int[] stan
 
     for (int active = size - 1; active >= 1; active--) {
         int top = built.index(0);
-        built.data[0] = built.index(active);
-        built.data[active] = top;
+        put(built, 0, built.index(active));
+        put(built, (uint) active, top);
         unowned GLib.Array<int>? stepped = TestSupport.sift_down(built, active, 0);
         expect_present(case_name, "sift_down", stepped);
         expect_heap(case_name, stepped, active);
