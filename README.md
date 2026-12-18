@@ -9,7 +9,7 @@ Proyectos en **Vala**, con programas independientes compilados mediante `valac` 
 | Módulo | Descripción |
 | ------ | ----------- |
 | [`core/foundations/`](core/foundations/) | **Fase 0 — Fundamentos**: `helloworld`, `hellouser`, `unit_test/calculator`, `numbers` |
-| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced` |
+| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `efficient_sort` |
 
 ---
 
@@ -56,6 +56,14 @@ valac --pkg glib-2.0 --pkg gobject-2.0 src/data_structures_basics.vala test/data
 cd ../data_structures_advanced
 valac --pkg glib-2.0 --pkg gobject-2.0 src/data_structures_advanced.vala test/data_structures_advanced_test.vala -o /tmp/vala-data-structures-advanced-tests -X -w
 /tmp/vala-data-structures-advanced-tests
+
+# Efficient Sort tests
+cd ../efficient_sort
+valac src/efficient_sort.vala test/efficient_sort_test.vala --pkg glib-2.0 -o /tmp/vala-efficient-sort-tests
+/tmp/vala-efficient-sort-tests
+
+# Runner del repositorio (desde la carpeta del módulo)
+bash ../../../../scripts/data/vala_test.sh
 ```
 
 ---
